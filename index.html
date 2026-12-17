@@ -2,581 +2,686 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Senior Laptop Booking</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Laptop Booking — v5.31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+        colors: {
+          alabaster: '#F8F7F4',
+          paper: '#FFFFFF',
+          ink: '#18181B',
+          muted: '#52525B',
+          hairline: '#E5E2DC',
+          forest: '#1E4D3B',
+          brass: '#9A6B26',
+        },
+      },
+    },
+  };
+</script>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-}
+  /* Editorial surface, tabular figures, and calm architectural transitions */
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F8F7F4;
+    color: #18181B;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
 
-/* =========================
-   HEADER
-========================= */
-.header {
-    background: linear-gradient(135deg, #2c3e50, #34495e);
-    color: white;
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
+  .font-editorial {
+    font-family: 'Newsreader', Georgia, Cambria, serif;
+    font-optical-sizing: auto;
+  }
 
-.header-title {
-    font-size: 20px;
-    font-weight: 700;
-}
+  .tabular-nums-strict {
+    font-variant-numeric: tabular-nums;
+  }
 
-.version {
-    font-size: 12px;
-    opacity: 0.8;
-    margin-left: 8px;
-}
+  summary::-webkit-details-marker {
+    display: none;
+  }
 
-.header-subtitle {
-    font-size: 12px;
-    opacity: 0.85;
-    margin-top: 4px;
-}
+  .week-summary .chevron-icon {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-/* =========================
-   TABLE
-========================= */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-}
+  details[open] > .week-summary .chevron-icon {
+    transform: rotate(90deg);
+  }
 
-th, td {
-    border: 1px solid #ddd;
-    padding: 3px;
-    text-align: center;
-    font-size: 11px;
-}
+  details:not([open]) {
+    opacity: 0.86;
+  }
 
-th {
-    background: #f7f7f7;
-}
+  /* Custom refined scrollbars for wide timetable grids on compact screens */
+  .table-wrap::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
+  }
 
-.day-cell {
-    vertical-align: top;
-}
-.locked {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .table-wrap::-webkit-scrollbar-track {
+    background: #F3F1EC;
+  }
 
-    padding: 4px 6px;
-    background: #d4edda;
-    border-radius: 4px;
+  .table-wrap::-webkit-scrollbar-thumb {
+    background: #D4CFC5;
+    border-radius: 9999px;
+  }
 
-    font-size: 10px;
-    white-space: nowrap;
+  .table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #B5AEA1;
+  }
 
-    position: relative;
-}
-/* =========================
-   BOOKING ROW (INPUT STATE)
-========================= */
-.room-row {
-    display: inline-grid;
-    grid-template-columns: 60px 1fr auto;
-    gap: 4px;
-    padding: 4px;
-    margin-bottom: 4px;
+  @keyframes spinSlow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 
-    font-size: 10px;
-    border: 1px solid #eee;
-    border-radius: 4px;
-
-    max-width: 220px;
-    align-items: center;
-}
-
-.room-row input,
-.room-row select {
-    width: 100%;
-    font-size: 10px;
-    box-sizing: border-box;
-    min-width: 0;
-}
-
-.controls {
-    display: flex;
-    gap: 3px;
-    align-items: center;
-}
-
-/* confirm button */
-.controls button {
-    width: 40px;
-    flex-shrink: 0;
-    font-weight: bold;
-}
-    .booking-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* =========================
-   CONFIRMED BOOKING STATE
-========================= */
-.locked {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 4px 6px;
-    background: #d4edda;
-    border-radius: 4px;
-
-    font-size: 10px;
-    white-space: nowrap;
-}
-
-/* delete button */
-.delete-btn {
-    position: absolute;
-    top: 2px;
-    right: 4px;
-
-    border: none;
-    background: transparent;
-    color: red;
-    cursor: pointer;
-    opacity: 0;
-}
-
-.locked:hover .delete-btn {
-    opacity: 1;
-}
-
-/* =========================
-   WEEK UI
-========================= */
-.week-summary {
-    background: #f1f1f1;
-    padding: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    margin-top: 10px;
-}
-    
-/* =========================
-   COLLAPSING WEEK
-========================= */
-    details {
-    margin-bottom: 8px;
-}
-
-details:not([open]) {
-    opacity: 0.65;
-}
-
-details:not([open]) .week-summary {
-    padding: 3px 8px;
-    font-size: 11px;
-    background: #e9e9e9;
-    border-radius: 20px;
-    display: inline-block;
-    margin-top: 4px;
-}
-/* =========================
-   FORM ELEMENTS (GLOBAL)
-========================= */
-select, input {
-    font-size: 11px;
-    padding: 2px;
-}
+  .spinner-ring {
+    animation: spinSlow 0.9s linear infinite;
+  }
 </style>
 </head>
+<body class="min-h-screen bg-[#F8F7F4] text-[#18181B] antialiased selection:bg-[#1E4D3B]/15 selection:text-[#1E4D3B]">
 
-<body>
-
-<div class="header">
-    <div class="header-title">
-        Secret Laptop Booking System
-        <span class="version">v5.20</span>
-    </div>
-
-    <div class="header-subtitle">
-        Currently 15 devices each in rooms 18 and 13, and 32~ in room 12
-    </div>
-
-    <div id="currentUserArea" style="
-        margin-top:8px;
-        font-size:12px;
-        opacity:0.9;
-    ">
-        <span id="currentUserDisplay"></span>
-
-        <button onclick="changeUser()" style="
-            margin-left:8px;
-            font-size:10px;
-            padding:1px 6px;
-            cursor:pointer;
-        ">
-            Change User
-        </button>
-    </div>
-
-    <div class="header-link">
-    Click <a href="https://eldersliehs.sentral.com.au/s-gdpOAz/resources/timetable" target="_blank">HERE</a> for Sentral Resource Booking
+<!-- Quiet Sync / Status Indicator -->
+<div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl border border-[#E5E2DC] bg-white/95 px-3.5 py-2.5 text-xs font-medium text-[#18181B] shadow-[0_12px_30px_-10px_rgba(24,24,27,0.16)] backdrop-blur-md transition-all duration-200">
+  <div class="flex items-center gap-2.5">
+    <span id="toastDot" class="h-2 w-2 shrink-0 rounded-full bg-[#334155]"></span>
+    <span id="toastText" class="tabular-nums-strict tracking-tight">Ready</span>
+  </div>
 </div>
-</div>
-    
-<div id="updatePopup" style="
-    display:none;
-    position:fixed;
-    top:20px;
-    right:20px;
-    width:300px;
-    background:white;
-    border:1px solid #ccc;
-    border-radius:8px;
-    padding:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.2);
-    z-index:9999;
-    font-size:14px;
-">
-    <h3 style="margin-top:0;">System Updates</h3>
 
-    <ul style="padding-left:18px;">
-        <li>Added 'user' login, saved on your end - no data harvesting I promise. You set your name, and forget.</li>
-        <li>As a result, removed input of names during booking</li>
-        <li>Resolved some user error with an actual login screen + allow for change of user</li>
-        <li>Improved minimisation of prior weeks</li>
-    </ul>
-
-    <button onclick="closeUpdatePopup()">
-        Got it
+<!-- Refined Floating Update Card (v5.20) -->
+<div id="updatePopup" class="fixed top-5 right-5 z-50 hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-[0_20px_45px_-15px_rgba(24,24,27,0.18)]">
+  <div class="flex items-start justify-between gap-4 border-b border-[#F0EDE6] pb-3.5">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Release Notes</span>
+        <span class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[10px] font-semibold text-[#52525B]">v5.31</span>
+      </div>
+      <h3 class="font-editorial mt-1 text-xl font-medium tracking-tight text-[#18181B]">System Updates</h3>
+    </div>
+    <button
+      type="button"
+      onclick="closeUpdatePopup()"
+      aria-label="Close update notice"
+      class="rounded-lg p-1 text-[#71717A] transition hover:bg-[#F8F7F4] hover:text-[#18181B]"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
     </button>
+  </div>
+
+  <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#52525B]">
+    <li class="flex items-start gap-2.5">
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span>Aesthetics</span>
+    </li>
+    <li class="flex items-start gap-2.5">
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span>Reset for 2027</span>
+    </li>
+    <li class="flex items-start gap-2.5">
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span></span>
+    </li>
+    <li class="flex items-start gap-2.5">
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span></span>
+    </li>
+  </ul>
+
+  <div class="mt-5 flex justify-end border-t border-[#F0EDE6] pt-3.5">
+    <button
+      type="button"
+      onclick="closeUpdatePopup()"
+      class="inline-flex items-center justify-center rounded-lg border border-[#18181B] bg-[#18181B] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30"
+    >
+      Got it
+    </button>
+  </div>
 </div>
 
-<div id="loadingScreen" style="margin-top:40px; text-align:center;">
-    Loading...
-</div>
+<!-- Architectural Top Bar -->
+<header class="border-b border-[#E5E2DC] bg-white/85 backdrop-blur-md">
+  <div class="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <!-- Editorial Title & Capacity Summary -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h1 class="font-editorial text-2xl font-medium tracking-tight text-[#18181B] sm:text-[30px] sm:leading-tight">
+            Secret Laptop Booking System
+          </h1>
+          <span class="tabular-nums-strict inline-flex items-center rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#9A6B26]">
+            v5.31
+          </span>
+        </div>
 
-<div id="loginScreen" style="display:none; text-align:center; margin-top:40px;">
-    <h2>Enter Your Name</h2>
-    <input id="userInput" placeholder="Your name">
-    <button onclick="setUser()">Continue</button>
-</div>
+        <p class="text-xs text-[#52525B] sm:text-sm">
+          Currently 15 devices each in rooms 18 and 13, and 32~ in room 12
+        </p>
 
-<div id="mainApp" style="display:none;">
-    <div id="app"></div>
-</div>
+        <!-- Hairline Capacity Readouts -->
+        <div class="tabular-nums-strict flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#52525B]">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#334155]"></span>
+            <span>Room 13</span>
+            <strong class="font-semibold text-[#18181B]">15</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#334155]"></span>
+            <span>Room 18</span>
+            <strong class="font-semibold text-[#18181B]">15</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#9A6B26]"></span>
+            <span>Room 12</span>
+            <strong class="font-semibold text-[#18181B]">32~</strong>
+          </span>
+        </div>
+      </div>
 
+      <!-- User Pill & Sentral Link -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#F0EDE6] pt-3 lg:justify-end lg:border-t-0 lg:pt-0">
+        <div id="currentUserArea" class="inline-flex items-center gap-2.5 rounded-full border border-[#E5E2DC] bg-[#F8F7F4] py-1 pl-3.5 pr-1.5 text-xs text-[#18181B]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#1E4D3B]"></span>
+          <span id="currentUserDisplay" class="font-medium text-[#18181B]"></span>
+          <button
+            type="button"
+            onclick="changeUser()"
+            class="rounded-full border border-[#E5E2DC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#52525B] transition hover:border-[#D4CFC5] hover:text-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#334155]/20"
+          >
+            Switch
+          </button>
+        </div>
+
+        <div class="header-link text-xs text-[#52525B]">
+          Click
+          <a
+            href="https://eldersliehs.sentral.com.au/s-gdpOAz/resources/timetable"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-medium text-[#334155] underline decoration-[#CBD5E1] underline-offset-4 transition hover:text-[#18181B] hover:decoration-[#18181B]"
+          >
+            HERE
+            <svg class="h-3 w-3 text-[#71717A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          for Sentral Resource Booking
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content Container -->
+<div class="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8">
+
+  <!-- Editorial Loading State -->
+  <div id="loadingScreen" class="mx-auto my-12 max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-9 text-center shadow-[0_4px_20px_-6px_rgba(24,24,27,0.06)]">
+    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E2DC] bg-[#F8F7F4]">
+      <div class="spinner-ring h-4 w-4 rounded-full border-2 border-[#E5E2DC] border-t-[#334155]"></div>
+    </div>
+    <p class="font-editorial mt-4 text-lg font-medium text-[#18181B]">Preparing Schedule</p>
+    <p class="mt-1 text-xs text-[#52525B]">Fetching Weeks 1–11 allocations from register…</p>
+    <div class="mt-5 space-y-2 text-left">
+      <div class="h-2.5 w-full animate-pulse rounded bg-[#F3F1EC]"></div>
+      <div class="h-2.5 w-4/5 animate-pulse rounded bg-[#F3F1EC]"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Login Card -->
+  <div id="loginScreen" class="mx-auto my-12 hidden max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-8 shadow-[0_10px_30px_-10px_rgba(24,24,27,0.08)] sm:p-9">
+    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Staff Register</p>
+    <h2 class="font-editorial mt-1.5 text-2xl font-medium tracking-tight text-[#18181B]">Enter Your Name</h2>
+    <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+      Stored locally in your browser so bookings record your name automatically without re-typing.
+    </p>
+
+    <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Your name"
+        onkeydown="if (event.key === 'Enter') setUser()"
+        class="w-full flex-1 rounded-lg border border-[#E5E2DC] bg-[#F8F7F4] px-3.5 py-2 text-sm text-[#18181B] placeholder-[#A1A1AA] transition focus:border-[#334155] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#334155]/15"
+      >
+      <button
+        type="button"
+        onclick="setUser()"
+        class="inline-flex items-center justify-center rounded-lg bg-[#18181B] px-5 py-2 text-xs font-semibold tracking-wide text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Timetable App -->
+  <main id="mainApp" class="hidden">
+    <div id="app" class="space-y-4"></div>
+  </main>
+
+</div>
 
 <script>
-    
-    let currentUser = localStorage.getItem("laptopUser") || "";
-    
+let currentUser = localStorage.getItem("laptopUser") || "";
+
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwldON0MFK4Q2jWhRFsubAFQNBdQhx43kThazkpdjGV4tQDI7vz6yBNok9YRNvUOVr3/exec";
 
 let bookings = [];
 let weekSettings = [];
+let toastTimer = null;
+
+/* ---------------- TOAST / SYNC FEEDBACK ---------------- */
+function showToast(message, tone = "info") {
+  const banner = document.getElementById("toastBanner");
+  const textEl = document.getElementById("toastText");
+  const dotEl = document.getElementById("toastDot");
+  if (!banner || !textEl || !dotEl) return;
+
+  textEl.textContent = message;
+
+  dotEl.className = "h-2 w-2 shrink-0 rounded-full ";
+  if (tone === "success") {
+    dotEl.className += "bg-[#1E4D3B]";
+  } else if (tone === "warning") {
+    dotEl.className += "bg-[#9A6B26]";
+  } else if (tone === "error") {
+    dotEl.className += "bg-rose-700";
+  } else {
+    dotEl.className += "bg-[#334155]";
+  }
+
+  banner.classList.remove("hidden");
+
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    banner.classList.add("hidden");
+  }, 2500);
+}
 
 /* ---------------- LOAD ---------------- */
 async function loadBookings() {
+  try {
     const res = await fetch(SCRIPT_URL);
     const data = await res.json();
 
-    bookings = data.bookings.map(b => ({
-        week: Number(b.week),
-        day: b.day,
-        period: Number(b.period),
-        room: b.room,
-        name: b.name,
-        quantity: Number(b.quantity || 15)
+    bookings = (data.bookings || []).map(b => ({
+      week: Number(b.week),
+      day: b.day,
+      period: Number(b.period),
+      room: b.room,
+      name: b.name,
+      quantity: Number(b.quantity || 15)
     }));
 
     weekSettings = data.weekSettings || [];
+  } catch (err) {
+    console.error("Failed to load bookings:", err);
+    showToast("Could not load bookings from server", "error");
+  }
 }
 
 /* ---------------- CONFIRM ---------------- */
-
 function confirmBooking(btn, week, day, period, room) {
+  if (!currentUser) {
+    showToast("Please set your user first", "warning");
+    return;
+  }
 
-    if (!currentUser) {
-        alert("Please set your user first");
-        return;
-    }
+  const cell = btn.closest(".room-row");
+  if (!cell) return;
 
-    const cell = btn.closest(".room-row");
+  const name = currentUser;
+  const qty = cell.querySelector("select").value;
 
-    const name = currentUser;
-    const qty = cell.querySelector("select").value;
+  if (cell.dataset.confirmed === "true") return;
+  cell.dataset.confirmed = "true";
 
-    if (cell.dataset.confirmed === "true") return;
-    cell.dataset.confirmed = "true";
-
-    // update local state first
-bookings.push({
+  // update local state first
+  bookings.push({
     week: Number(week),
     day,
     period: Number(period),
     room,
     name,
     quantity: Number(qty)
-});
+  });
 
-// re-render table so UI matches backend version
-createTable();
+  // re-render table so UI matches backend version
+  createTable();
+  showToast(`Syncing · ${room} (${qty}) · Wk ${week} ${day.slice(0, 3)} P${period}`, "success");
 
-    bookings.push({
-        week: Number(week),
-        day,
-        period: Number(period),
-        room,
-        name,
-        quantity: Number(qty)
-    });
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: new URLSearchParams({
+      week,
+      day,
+      period,
+      room,
+      name,
+      quantity: qty
+    })
+  }).catch(err => {
+    console.error("Error confirming booking:", err);
+    showToast("Sync error while saving booking", "error");
+  });
+}
 
-    fetch(SCRIPT_URL, {
-        method: "POST",
-        body: new URLSearchParams({
-            week,
-            day,
-            period,
-            room,
-            name,
-            quantity: qty
-        })
-    });
-}  
+/* ---------------- ROOM BADGE STYLING ---------------- */
+function getRoomLabelClasses(room) {
+  if (room === "Room 12") {
+    return "text-[#9A6B26]";
+  }
+  return "text-[#334155]";
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 /* ---------------- CELL ---------------- */
 function createCell(week, day, period, room) {
+  const capacity = room === "Room 12" ? 32 : 15;
+  const slotBookings = bookings.filter(x =>
+    x.week == week &&
+    x.day == day &&
+    x.period == period &&
+    x.room == room
+  );
 
-    const b = bookings.find(x =>
-        x.week == week &&
-        x.day == day &&
-        x.period == period &&
-        x.room == room
-    );
+  const bookedQty = slotBookings.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  const remaining = Math.max(0, capacity - bookedQty);
 
-    if (b) {
-       return `
-    <div class="room-row locked">
-    <span class="booking-text">${room} — ${b.name} — ${b.quantity || 15} devices</span>
-    <button class="delete-btn"
-        onclick="deleteBooking('${week}','${day}','${period}','${room}')">✕</button>
-</div>
-        `;
-    }
+  const lockedRowsHtml = slotBookings.map(b => {
+    const qty = Number(b.quantity || capacity);
+    return `
+      <div class="room-row locked group relative flex items-center justify-between gap-1.5 rounded-md border border-[#1E4D3B]/20 bg-[#1E4D3B]/[0.06] px-2.5 py-1.5 text-left text-[11px] text-[#18181B] transition hover:border-[#1E4D3B]/35 hover:bg-[#1E4D3B]/[0.1]">
+        <span class="booking-text tabular-nums-strict truncate pr-4">
+          <span class="font-semibold text-[#1E4D3B]">${escapeHtml(room)}</span>
+          <span class="text-[#1E4D3B]/50"> · </span>
+          <span class="font-medium text-[#18181B]">${escapeHtml(b.name)}</span>
+          <span class="text-[#1E4D3B]/50"> · </span>
+          <span class="font-semibold text-[#1E4D3B]">${qty}</span>
+        </span>
+        <button
+          type="button"
+          title="Remove booking"
+          aria-label="Remove booking for ${escapeHtml(room)} (${escapeHtml(b.name)}, ${qty})"
+          class="delete-btn absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1 py-0.5 text-[10px] font-semibold text-[#52525B] opacity-0 transition hover:bg-[#1E4D3B]/15 hover:text-rose-800 focus:opacity-100 group-hover:opacity-100"
+          onclick="deleteBooking('${week}','${day}','${period}','${room}','${escapeHtml(b.name)}',${qty})"
+        >✕</button>
+      </div>
+    `;
+  }).join("");
 
-    // EMPTY CELL
+  if (remaining <= 0) {
+    return lockedRowsHtml;
+  }
 
-// EMPTY CELL
+  // REMAINING CAPACITY AVAILABLE -> SHOW INPUT ROW
+  const roomColor = getRoomLabelClasses(room);
+  const availLabel = slotBookings.length > 0 ? `${remaining} left` : `${remaining}`;
+// Inside createCell(week, day, period, room)
+  // REMAINING CAPACITY AVAILABLE -> SHOW INPUT ROW
+  const roomColor = getRoomLabelClasses(room);
 
-const maxDevices = room === "Room 12" ? 32 : 15;
+  const inputRowHtml = `
+    <div class="room-row flex items-center justify-between gap-1.5 rounded-md border border-[#E5E2DC] bg-white px-2 py-1 text-[11px] transition hover:border-[#CFCAC0] hover:bg-[#FAF9F7] hover:shadow-[0_1px_2px_rgba(24,24,27,0.04)]">
+      <div class="flex min-w-0 items-center gap-1.5">
+        <span class="shrink-0 text-[10px] font-semibold tracking-wide ${roomColor}">
+          ${escapeHtml(room)}
+        </span>
+      </div>
 
-return `
-<div class="room-row">
-
-    <span>${room}</span>
-
-    <div class="controls">
-
-        <select>
-            ${Array.from({length: room === "Room 12" ? 32 : 15}, (_, i) => {
-                const v = (room === "Room 12" ? 32 : 15) - i;
-                return `<option value="${v}">${v}</option>`;
-            }).join("")}
+      <div class="controls flex items-center gap-1">
+        <select
+          aria-label="Device quantity for ${escapeHtml(room)} (${remaining} available)"
+          class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[11px] font-medium text-[#18181B] transition focus:border-[#334155] focus:bg-white focus:outline-none"
+        >
+          ${Array.from({ length: remaining }, (_, i) => {
+            const v = remaining - i;
+            return `<option value="${v}">${v}</option>`;
+          }).join("")}
         </select>
 
-        <button onclick="confirmBooking(this, ${week}, '${day}', ${period}, '${room}')">
-            ✓
+        <button
+          type="button"
+          title="Confirm booking for ${escapeHtml(room)}"
+          aria-label="Confirm booking for ${escapeHtml(room)}"
+          onclick="confirmBooking(this, ${week}, '${day}', ${period}, '${room}')"
+          class="inline-flex h-[22px] w-[24px] shrink-0 items-center justify-center rounded border border-[#334155] bg-[#334155] text-[11px] font-semibold text-white transition hover:bg-[#1E293B] active:translate-y-px focus:outline-none focus:ring-2 focus:ring-[#334155]/25"
+        >
+          ✓
         </button>
-
+      </div>
     </div>
+  `;
 
-</div>
-`;
+  return `${lockedRowsHtml}${inputRowHtml}`;
 }
 
-    /* ---------------- POPUP FUNCTION ---------------- */
-    
-    const CURRENT_VERSION = "5.20";
+/* ---------------- POPUP FUNCTION ---------------- */
+const CURRENT_VERSION = "5.20";
 
 function checkForUpdates() {
+  const seenVersion = localStorage.getItem("seenVersion");
 
-    const seenVersion = localStorage.getItem("seenVersion");
-
-    if (seenVersion !== CURRENT_VERSION) {
-
-        document.getElementById("updatePopup").style.display = "block";
-    }
+  if (seenVersion !== CURRENT_VERSION) {
+    document.getElementById("updatePopup").classList.remove("hidden");
+    document.getElementById("updatePopup").style.display = "block";
+  }
 }
 
 function closeUpdatePopup() {
-
-    localStorage.setItem("seenVersion", CURRENT_VERSION);
-
-    document.getElementById("updatePopup").style.display = "none";
+  localStorage.setItem("seenVersion", CURRENT_VERSION);
+  document.getElementById("updatePopup").classList.add("hidden");
+  document.getElementById("updatePopup").style.display = "none";
 }
 
 /* ---------------- WEEK SETTINGS ---------------- */
 function isWeekCollapsed(week) {
-    if (!weekSettings || !Array.isArray(weekSettings)) return false;
+  if (!weekSettings || !Array.isArray(weekSettings)) return false;
 
-    const setting = weekSettings.find(w => w.week == week);
-    return setting ? setting.collapsed : false;
+  const setting = weekSettings.find(w => w.week == week);
+  return setting ? setting.collapsed : false;
 }
-
 
 /* ---------------- TOGGLE WEEK ---------------- */
 function toggleWeek(week, isOpen) {
-    fetch(SCRIPT_URL, {
-        method: "POST",
-        body: new URLSearchParams({
-            type: "weekToggle",
-            week: String(week),
-            collapsed: String(!isOpen)
-        })
-    }).catch(err => console.error(err));
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: new URLSearchParams({
+      type: "weekToggle",
+      week: String(week),
+      collapsed: String(!isOpen)
+    })
+  }).catch(err => console.error(err));
 }
 
-
 /* ---------------- DELETE ---------------- */
-function deleteBooking(week, day, period, room) {
+function deleteBooking(week, day, period, room, name = "", quantity = "") {
+  let removed = false;
+  bookings = bookings.filter(b => {
+    if (removed) return true;
+    const sameSlot =
+      b.week == week &&
+      b.day == day &&
+      b.period == period &&
+      b.room == room;
+    const matchesSpecific =
+      sameSlot &&
+      (name === "" || String(b.name) === String(name)) &&
+      (quantity === "" || Number(b.quantity) === Number(quantity));
 
-    bookings = bookings.filter(b =>
-        !(b.week == week && b.day == day && b.period == period && b.room == room)
-    );
+    if (matchesSpecific) {
+      removed = true;
+      return false;
+    }
+    return true;
+  });
 
-    createTable();
+  createTable();
+  showToast(`Removed · ${room} · Wk ${week} ${day.slice(0, 3)} P${period}`, "info");
 
-    fetch(SCRIPT_URL, {
-        method: "POST",
-        body: new URLSearchParams({
-            action: "delete",
-            week,
-            day,
-            period,
-            room
-        })
-    });
+  const payload = {
+    action: "delete",
+    week,
+    day,
+    period,
+    room
+  };
+  if (name !== "") payload.name = name;
+  if (quantity !== "") payload.quantity = quantity;
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: new URLSearchParams(payload)
+  }).catch(err => {
+    console.error("Error deleting booking:", err);
+    showToast("Sync error while deleting booking", "error");
+  });
 }
 
 /* ---------------- CHANGE USER ---------------- */
 function changeUser() {
-
-    localStorage.removeItem("laptopUser");
-
-    currentUser = "";
-
-    location.reload();
+  localStorage.removeItem("laptopUser");
+  currentUser = "";
+  location.reload();
 }
+
 /* ---------------- CREATE USER ---------------- */
 function setUser() {
+  const name = document.getElementById("userInput").value.trim();
+  if (!name) return;
 
-    const name = document.getElementById("userInput").value.trim();
+  currentUser = name;
+  localStorage.setItem("laptopUser", name);
 
-    if (!name) return;
-
-    currentUser = name;
-
-    localStorage.setItem("laptopUser", name);
-
-    showMainApp();
+  showMainApp();
+  showToast(`Signed in as ${name}`, "success");
 }
 
 function updateUserDisplay() {
-    const display = document.getElementById("currentUserDisplay");
-    if (!display) return;
+  const display = document.getElementById("currentUserDisplay");
+  if (!display) return;
 
-    display.textContent = currentUser
-        ? "Logged in as: " + currentUser
-        : "No user set";
+  display.textContent = currentUser
+    ? "Logged in as: " + currentUser
+    : "No user set";
 }
 
 function showMainApp() {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("mainApp").style.display = "block";
 
-    document.getElementById("loginScreen").style.display = "none";
-
-    document.getElementById("mainApp").style.display = "block";
-
-    updateUserDisplay();
+  updateUserDisplay();
+  createTable();
 }
+
 /* ---------------- TABLE ---------------- */
 function createTable() {
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const shortDays = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
-    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  let html = "";
 
-    let html = "";
+  for (let week = 1; week <= 11; week++) {
+    const collapsed = isWeekCollapsed(week);
 
-    for (let week = 1; week <= 11; week++) {
+    html += `
+      <details ${collapsed ? "" : "open"}
+        onclick="setTimeout(() => toggleWeek(${week}, this.open), 0)"
+        class="overflow-hidden rounded-xl border border-[#E5E2DC] bg-white shadow-[0_1px_3px_rgba(24,24,27,0.04)] transition-all duration-200"
+      >
+        <summary class="week-summary flex cursor-pointer select-none items-center gap-2.5 bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#18181B] transition hover:bg-[#F3F1EC]">
+          <svg class="chevron-icon h-3.5 w-3.5 text-[#52525B]" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+          </svg>
+          <span class="font-editorial tabular-nums-strict text-base font-medium tracking-tight text-[#18181B]">Week ${week}</span>
+        </summary>
 
-        const collapsed = isWeekCollapsed(week);
+        <div class="table-wrap overflow-x-auto border-t border-[#E5E2DC]">
+          <table class="w-full min-w-[900px] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-[#E5E2DC] bg-[#F8F7F4] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
+                <th class="sticky left-0 z-10 w-20 border-r border-[#E5E2DC] bg-[#F3F1EC] px-3 py-2.5 text-center">Period</th>
+                ${shortDays.map(d => `<th class="w-[18.4%] border-r border-[#ECE9E2] px-3 py-2.5 text-center last:border-r-0">${d}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ECE9E2]">
+    `;
 
+    for (let period = 1; period <= 5; period++) {
+      html += `
+        <tr class="transition-colors hover:bg-[#FAF9F7]/70">
+          <th class="sticky left-0 z-10 border-r border-[#E5E2DC] bg-[#FAF9F6] px-2 py-2.5 text-center align-middle">
+            <span class="tabular-nums-strict inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5E2DC] bg-white text-xs font-semibold text-[#18181B]">
+              ${period}
+            </span>
+          </th>
+      `;
+
+      for (let day of days) {
         html += `
-<details ${collapsed ? "" : "open"} 
-    onclick="setTimeout(() => toggleWeek(${week}, this.open), 0)">
-<summary class="week-summary">Week ${week}</summary>
+          <td class="day-cell space-y-1.5 border-r border-[#ECE9E2] p-2 align-top last:border-r-0">
+            ${createCell(week, day, period, "Room 13")}
+            ${createCell(week, day, period, "Room 18")}
+            ${createCell(week, day, period, "Room 12")}
+          </td>
+        `;
+      }
 
-<table>
-<thead>
-<tr>
-<th>Period</th>
-<th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th>
-</tr>
-</thead>
-<tbody>
-`;
-
-        for (let period = 1; period <= 5; period++) {
-            html += `<tr><th>${period}</th>`;
-
-            for (let day of days) {
-                html += `
-                    <td class="day-cell">
-    ${createCell(week, day, period, "Room 13")}
-${createCell(week, day, period, "Room 18")}
-${createCell(week, day, period, "Room 12")}
-</td>
-                `;
-            }
-
-            html += `</tr>`;
-        }
-
-        html += `</tbody></table></details>`;
+      html += `</tr>`;
     }
 
-    document.getElementById("app").innerHTML = html;
+    html += `
+            </tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  }
+
+  document.getElementById("app").innerHTML = html;
 }
 
 /* ---------------- INIT ---------------- */
 async function init() {
+  await loadBookings();
 
-    await loadBookings();
+  const savedUser = localStorage.getItem("laptopUser");
+  currentUser = savedUser || "";
 
-    const savedUser = localStorage.getItem("laptopUser");
+  document.getElementById("loadingScreen").style.display = "none";
 
-    currentUser = savedUser || "";
+  if (currentUser) {
+    showMainApp();
+  } else {
+    document.getElementById("loginScreen").style.display = "block";
+    const userInput = document.getElementById("userInput");
+    if (userInput) setTimeout(() => userInput.focus(), 50);
+  }
 
-    document.getElementById("loadingScreen").style.display = "none";
-
-    if (currentUser) {
-        showMainApp();
-    } else {
-        document.getElementById("loginScreen").style.display = "block";
-    }
-
-    checkForUpdates();
-}
-    function showMainApp() {
-
-    document.getElementById("loginScreen").style.display = "none";
-
-    document.getElementById("mainApp").style.display = "block";
-
-    updateUserDisplay();
-
-    createTable();
+  checkForUpdates();
 }
 
 window.onload = init;
