@@ -10,6 +10,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
+    darkMode: 'class',
     theme: {
       extend: {
         fontFamily: {
@@ -33,8 +34,6 @@
   /* Editorial surface, tabular figures, and calm architectural transitions */
   body {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8F7F4;
-    color: #18181B;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -73,51 +72,53 @@
     background: #F3F1EC;
   }
 
+  .dark .table-wrap::-webkit-scrollbar-track {
+    background: #14171D;
+  }
+
   .table-wrap::-webkit-scrollbar-thumb {
     background: #D4CFC5;
     border-radius: 9999px;
+  }
+
+  .dark .table-wrap::-webkit-scrollbar-thumb {
+    background: #2E3440;
   }
 
   .table-wrap::-webkit-scrollbar-thumb:hover {
     background: #B5AEA1;
   }
 
-  @keyframes spinSlow {
-    to {
-      transform: rotate(360deg);
-    }
+  .dark .table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #404858;
   }
 
-  .spinner-ring {
-    animation: spinSlow 0.9s linear infinite;
-  }
-</style>
-</head>
-<body class="min-h-screen bg-[#F8F7F4] text-[#18181B] antialiased selection:bg-[#1E4D3B]/15 selection:text-[#1E4D3B]">
+  @keyframes spinSlow {
+<body class="min-h-screen bg-[#F8F7F4] text-[#18181B] antialiased transition-colors duration-200 selection:bg-[#1E4D3B]/15 selection:text-[#1E4D3B] dark:bg-[#0F1115] dark:text-[#F4F4F5] dark:selection:bg-emerald-400/20 dark:selection:text-emerald-200">
 
 <!-- Quiet Sync / Status Indicator -->
-<div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl border border-[#E5E2DC] bg-white/95 px-3.5 py-2.5 text-xs font-medium text-[#18181B] shadow-[0_12px_30px_-10px_rgba(24,24,27,0.16)] backdrop-blur-md transition-all duration-200">
+<div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl border border-[#E5E2DC] bg-white/95 px-3.5 py-2.5 text-xs font-medium text-[#18181B] shadow-[0_12px_30px_-10px_rgba(24,24,27,0.16)] backdrop-blur-md transition-all duration-200 dark:border-[#272B33] dark:bg-[#171A21]/95 dark:text-[#F4F4F5] dark:shadow-[0_14px_35px_-10px_rgba(0,0,0,0.65)]">
   <div class="flex items-center gap-2.5">
     <span id="toastDot" class="h-2 w-2 shrink-0 rounded-full bg-[#334155]"></span>
     <span id="toastText" class="tabular-nums-strict tracking-tight">Ready</span>
   </div>
 </div>
 
-<!-- Refined Floating Update Card (v5.20) -->
-<div id="updatePopup" class="fixed top-5 right-5 z-50 hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-[0_20px_45px_-15px_rgba(24,24,27,0.18)]">
-  <div class="flex items-start justify-between gap-4 border-b border-[#F0EDE6] pb-3.5">
+<!-- Refined Floating Update Card (v5.31) -->
+<div id="updatePopup" class="fixed top-5 right-5 z-50 hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-[0_20px_45px_-15px_rgba(24,24,27,0.18)] dark:border-[#272B33] dark:bg-[#171A21] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.75)]">
+  <div class="flex items-start justify-between gap-4 border-b border-[#F0EDE6] pb-3.5 dark:border-[#242830]">
     <div>
       <div class="flex items-center gap-2">
-        <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Release Notes</span>
-        <span class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[10px] font-semibold text-[#52525B]">v5.31</span>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] dark:text-[#D4A253]">Release Notes</span>
+        <span class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[10px] font-semibold text-[#52525B] dark:border-[#2A2F38] dark:bg-[#1E222B] dark:text-[#A1A1AA]">v5.31</span>
       </div>
-      <h3 class="font-editorial mt-1 text-xl font-medium tracking-tight text-[#18181B]">System Updates</h3>
+      <h3 class="font-editorial mt-1 text-xl font-medium tracking-tight text-[#18181B] dark:text-[#F4F4F5]">System Updates</h3>
     </div>
     <button
       type="button"
       onclick="closeUpdatePopup()"
       aria-label="Close update notice"
-      class="rounded-lg p-1 text-[#71717A] transition hover:bg-[#F8F7F4] hover:text-[#18181B]"
+      class="rounded-lg p-1 text-[#71717A] transition hover:bg-[#F8F7F4] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#222630] dark:hover:text-[#F4F4F5]"
     >
       <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
         <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -125,30 +126,30 @@
     </button>
   </div>
 
-  <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#52525B]">
+  <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
     <li class="flex items-start gap-2.5">
-      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
-      <span>Aesthetics</span>
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
+      <span>Changed aesthetics</span>
     </li>
     <li class="flex items-start gap-2.5">
-      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
+      <span>Added darkmode toggle</span>
+    </li>
+    <li class="flex items-start gap-2.5">
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
       <span>Reset for 2027</span>
     </li>
     <li class="flex items-start gap-2.5">
-      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
-      <span></span>
-    </li>
-    <li class="flex items-start gap-2.5">
-      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26]"></span>
+      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
       <span></span>
     </li>
   </ul>
 
-  <div class="mt-5 flex justify-end border-t border-[#F0EDE6] pt-3.5">
+  <div class="mt-5 flex justify-end border-t border-[#F0EDE6] pt-3.5 dark:border-[#242830]">
     <button
       type="button"
       onclick="closeUpdatePopup()"
-      class="inline-flex items-center justify-center rounded-lg border border-[#18181B] bg-[#18181B] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30"
+      class="inline-flex items-center justify-center rounded-lg border border-[#18181B] bg-[#18181B] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30 dark:border-white/15 dark:bg-[#F4F4F5] dark:text-[#111318] dark:hover:bg-white"
     >
       Got it
     </button>
@@ -156,68 +157,87 @@
 </div>
 
 <!-- Architectural Top Bar -->
-<header class="border-b border-[#E5E2DC] bg-white/85 backdrop-blur-md">
+<header class="border-b border-[#E5E2DC] bg-white/85 backdrop-blur-md dark:border-[#242830] dark:bg-[#15181E]/85">
   <div class="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <!-- Editorial Title & Capacity Summary -->
       <div class="space-y-1.5">
         <div class="flex flex-wrap items-baseline gap-3">
-          <h1 class="font-editorial text-2xl font-medium tracking-tight text-[#18181B] sm:text-[30px] sm:leading-tight">
+          <h1 class="font-editorial text-2xl font-medium tracking-tight text-[#18181B] sm:text-[30px] sm:leading-tight dark:text-[#F4F4F5]">
             Secret Laptop Booking System
           </h1>
-          <span class="tabular-nums-strict inline-flex items-center rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#9A6B26]">
+          <span class="tabular-nums-strict inline-flex items-center rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#9A6B26] dark:border-[#2A2F38] dark:bg-[#1E222B] dark:text-[#D4A253]">
             v5.31
           </span>
         </div>
 
-        <p class="text-xs text-[#52525B] sm:text-sm">
+        <p class="text-xs text-[#52525B] sm:text-sm dark:text-[#A1A1AA]">
           Currently 15 devices each in rooms 18 and 13, and 32~ in room 12
         </p>
 
         <!-- Hairline Capacity Readouts -->
-        <div class="tabular-nums-strict flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#52525B]">
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#334155]"></span>
+        <div class="tabular-nums-strict flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1 dark:border-[#272B33] dark:bg-[#1C2028]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#334155] dark:bg-sky-400"></span>
             <span>Room 13</span>
-            <strong class="font-semibold text-[#18181B]">15</strong>
+            <strong class="font-semibold text-[#18181B] dark:text-[#F4F4F5]">15</strong>
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#334155]"></span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1 dark:border-[#272B33] dark:bg-[#1C2028]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#334155] dark:bg-sky-400"></span>
             <span>Room 18</span>
-            <strong class="font-semibold text-[#18181B]">15</strong>
+            <strong class="font-semibold text-[#18181B] dark:text-[#F4F4F5]">15</strong>
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#9A6B26]"></span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2.5 py-1 dark:border-[#272B33] dark:bg-[#1C2028]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
             <span>Room 12</span>
-            <strong class="font-semibold text-[#18181B]">32~</strong>
+            <strong class="font-semibold text-[#18181B] dark:text-[#F4F4F5]">32~</strong>
           </span>
         </div>
       </div>
 
-      <!-- User Pill & Sentral Link -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#F0EDE6] pt-3 lg:justify-end lg:border-t-0 lg:pt-0">
-        <div id="currentUserArea" class="inline-flex items-center gap-2.5 rounded-full border border-[#E5E2DC] bg-[#F8F7F4] py-1 pl-3.5 pr-1.5 text-xs text-[#18181B]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#1E4D3B]"></span>
-          <span id="currentUserDisplay" class="font-medium text-[#18181B]"></span>
+      <!-- User Pill, Theme Toggle & Sentral Link -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#F0EDE6] pt-3 lg:justify-end lg:border-t-0 lg:pt-0 dark:border-[#242830]">
+        <div id="currentUserArea" class="inline-flex items-center gap-2.5 rounded-full border border-[#E5E2DC] bg-[#F8F7F4] py-1 pl-3.5 pr-1.5 text-xs text-[#18181B] dark:border-[#272B33] dark:bg-[#1C2028] dark:text-[#F4F4F5]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#1E4D3B] dark:bg-emerald-400"></span>
+          <span id="currentUserDisplay" class="font-medium text-[#18181B] dark:text-[#F4F4F5]"></span>
           <button
             type="button"
             onclick="changeUser()"
-            class="rounded-full border border-[#E5E2DC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#52525B] transition hover:border-[#D4CFC5] hover:text-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#334155]/20"
+            class="rounded-full border border-[#E5E2DC] bg-white px-2.5 py-1 text-[11px] font-medium text-[#52525B] transition hover:border-[#D4CFC5] hover:text-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#334155]/20 dark:border-[#2E3440] dark:bg-[#15181E] dark:text-[#A1A1AA] dark:hover:border-[#3F4757] dark:hover:text-[#F4F4F5]"
           >
             Switch
           </button>
         </div>
 
-        <div class="header-link text-xs text-[#52525B]">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleDarkMode()"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E2DC] bg-white px-3 py-1.5 text-xs font-medium text-[#52525B] transition hover:border-[#D4CFC5] hover:bg-[#F8F7F4] hover:text-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#334155]/20 dark:border-[#272B33] dark:bg-[#1C2028] dark:text-[#D4D4D8] dark:hover:border-[#3A404D] dark:hover:bg-[#232832] dark:hover:text-white"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="themeIconMoon" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="themeIconSun" class="hidden h-3.5 w-3.5 text-[#D4A253]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+
+        <div class="header-link text-xs text-[#52525B] dark:text-[#A1A1AA]">
           Click
           <a
             href="https://eldersliehs.sentral.com.au/s-gdpOAz/resources/timetable"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-medium text-[#334155] underline decoration-[#CBD5E1] underline-offset-4 transition hover:text-[#18181B] hover:decoration-[#18181B]"
+            class="inline-flex items-center gap-1 font-medium text-[#334155] underline decoration-[#CBD5E1] underline-offset-4 transition hover:text-[#18181B] hover:decoration-[#18181B] dark:text-sky-300 dark:decoration-sky-400/40 dark:hover:text-sky-200 dark:hover:decoration-sky-200"
           >
             HERE
-            <svg class="h-3 w-3 text-[#71717A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="h-3 w-3 text-[#71717A] dark:text-sky-400/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
@@ -232,23 +252,23 @@
 <div class="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8">
 
   <!-- Editorial Loading State -->
-  <div id="loadingScreen" class="mx-auto my-12 max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-9 text-center shadow-[0_4px_20px_-6px_rgba(24,24,27,0.06)]">
-    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E2DC] bg-[#F8F7F4]">
-      <div class="spinner-ring h-4 w-4 rounded-full border-2 border-[#E5E2DC] border-t-[#334155]"></div>
+  <div id="loadingScreen" class="mx-auto my-12 max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-9 text-center shadow-[0_4px_20px_-6px_rgba(24,24,27,0.06)] dark:border-[#242830] dark:bg-[#171A21] dark:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.55)]">
+    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E2DC] bg-[#F8F7F4] dark:border-[#2A2F38] dark:bg-[#1E222B]">
+      <div class="spinner-ring h-4 w-4 rounded-full border-2 border-[#E5E2DC] border-t-[#334155] dark:border-[#2E3440] dark:border-t-sky-400"></div>
     </div>
-    <p class="font-editorial mt-4 text-lg font-medium text-[#18181B]">Preparing Schedule</p>
-    <p class="mt-1 text-xs text-[#52525B]">Fetching Weeks 1–11 allocations from register…</p>
+    <p class="font-editorial mt-4 text-lg font-medium text-[#18181B] dark:text-[#F4F4F5]">Preparing Schedule</p>
+    <p class="mt-1 text-xs text-[#52525B] dark:text-[#A1A1AA]">Fetching Weeks 1–11 allocations from register…</p>
     <div class="mt-5 space-y-2 text-left">
-      <div class="h-2.5 w-full animate-pulse rounded bg-[#F3F1EC]"></div>
-      <div class="h-2.5 w-4/5 animate-pulse rounded bg-[#F3F1EC]"></div>
+      <div class="h-2.5 w-full animate-pulse rounded bg-[#F3F1EC] dark:bg-[#222630]"></div>
+      <div class="h-2.5 w-4/5 animate-pulse rounded bg-[#F3F1EC] dark:bg-[#222630]"></div>
     </div>
   </div>
 
   <!-- Editorial Login Card -->
-  <div id="loginScreen" class="mx-auto my-12 hidden max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-8 shadow-[0_10px_30px_-10px_rgba(24,24,27,0.08)] sm:p-9">
-    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Staff Register</p>
-    <h2 class="font-editorial mt-1.5 text-2xl font-medium tracking-tight text-[#18181B]">Enter Your Name</h2>
-    <p class="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+  <div id="loginScreen" class="mx-auto my-12 hidden max-w-md rounded-2xl border border-[#E5E2DC] bg-white p-8 shadow-[0_10px_30px_-10px_rgba(24,24,27,0.08)] sm:p-9 dark:border-[#242830] dark:bg-[#171A21] dark:shadow-[0_16px_38px_-12px_rgba(0,0,0,0.65)]">
+    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] dark:text-[#D4A253]">Staff Register</p>
+    <h2 class="font-editorial mt-1.5 text-2xl font-medium tracking-tight text-[#18181B] dark:text-[#F4F4F5]">Enter Your Name</h2>
+    <p class="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
       Stored locally in your browser so bookings record your name automatically without re-typing.
     </p>
 
@@ -258,12 +278,12 @@
         type="text"
         placeholder="Your name"
         onkeydown="if (event.key === 'Enter') setUser()"
-        class="w-full flex-1 rounded-lg border border-[#E5E2DC] bg-[#F8F7F4] px-3.5 py-2 text-sm text-[#18181B] placeholder-[#A1A1AA] transition focus:border-[#334155] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#334155]/15"
+        class="w-full flex-1 rounded-lg border border-[#E5E2DC] bg-[#F8F7F4] px-3.5 py-2 text-sm text-[#18181B] placeholder-[#A1A1AA] transition focus:border-[#334155] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#334155]/15 dark:border-[#2A2F38] dark:bg-[#12151B] dark:text-[#F4F4F5] dark:placeholder-[#71717A] dark:focus:border-sky-400 dark:focus:bg-[#171A21] dark:focus:ring-sky-400/20"
       >
       <button
         type="button"
         onclick="setUser()"
-        class="inline-flex items-center justify-center rounded-lg bg-[#18181B] px-5 py-2 text-xs font-semibold tracking-wide text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30"
+        class="inline-flex items-center justify-center rounded-lg bg-[#18181B] px-5 py-2 text-xs font-semibold tracking-wide text-white transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#334155]/30 dark:bg-[#F4F4F5] dark:text-[#111318] dark:hover:bg-white"
       >
         Continue
       </button>
@@ -281,10 +301,50 @@
 let currentUser = localStorage.getItem("laptopUser") || "";
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwldON0MFK4Q2jWhRFsubAFQNBdQhx43kThazkpdjGV4tQDI7vz6yBNok9YRNvUOVr3/exec";
+const THEME_STORAGE_KEY = "laptopTheme";
 
 let bookings = [];
 let weekSettings = [];
 let toastTimer = null;
+
+/* ---------------- THEME / DARK MODE ---------------- */
+function getPreferredTheme() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === "dark" || saved === "light") {
+    return saved;
+  }
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+
+  const moonIcon = document.getElementById("themeIconMoon");
+  const sunIcon = document.getElementById("themeIconSun");
+  const themeLabel = document.getElementById("themeLabel");
+  const toggleBtn = document.getElementById("themeToggleBtn");
+
+  if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+  if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+  if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    toggleBtn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+}
+
+function toggleDarkMode() {
+  const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  applyTheme(nextTheme);
+  showToast(nextTheme === "dark" ? "Dark mode enabled" : "Light mode enabled", "info");
+}
+
+// Apply theme immediately on script evaluation to avoid flash
+applyTheme(getPreferredTheme());
 
 /* ---------------- TOAST / SYNC FEEDBACK ---------------- */
 function showToast(message, tone = "info") {
@@ -297,13 +357,13 @@ function showToast(message, tone = "info") {
 
   dotEl.className = "h-2 w-2 shrink-0 rounded-full ";
   if (tone === "success") {
-    dotEl.className += "bg-[#1E4D3B]";
+    dotEl.className += "bg-[#1E4D3B] dark:bg-emerald-400";
   } else if (tone === "warning") {
-    dotEl.className += "bg-[#9A6B26]";
+    dotEl.className += "bg-[#9A6B26] dark:bg-[#D4A253]";
   } else if (tone === "error") {
-    dotEl.className += "bg-rose-700";
+    dotEl.className += "bg-rose-700 dark:bg-rose-400";
   } else {
-    dotEl.className += "bg-[#334155]";
+    dotEl.className += "bg-[#334155] dark:bg-sky-400";
   }
 
   banner.classList.remove("hidden");
@@ -385,9 +445,9 @@ function confirmBooking(btn, week, day, period, room) {
 /* ---------------- ROOM BADGE STYLING ---------------- */
 function getRoomLabelClasses(room) {
   if (room === "Room 12") {
-    return "text-[#9A6B26]";
+    return "text-[#9A6B26] dark:text-[#D4A253]";
   }
-  return "text-[#334155]";
+  return "text-[#334155] dark:text-sky-300";
 }
 
 function escapeHtml(str) {
@@ -414,19 +474,19 @@ function createCell(week, day, period, room) {
   const lockedRowsHtml = slotBookings.map(b => {
     const qty = Number(b.quantity || capacity);
     return `
-      <div class="room-row locked group relative flex items-center justify-between gap-1.5 rounded-md border border-[#1E4D3B]/20 bg-[#1E4D3B]/[0.06] px-2.5 py-1.5 text-left text-[11px] text-[#18181B] transition hover:border-[#1E4D3B]/35 hover:bg-[#1E4D3B]/[0.1]">
+      <div class="room-row locked group relative flex items-center justify-between gap-1.5 rounded-md border border-[#1E4D3B]/20 bg-[#1E4D3B]/[0.06] px-2.5 py-1.5 text-left text-[11px] text-[#18181B] transition hover:border-[#1E4D3B]/35 hover:bg-[#1E4D3B]/[0.1] dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-[#F4F4F5] dark:hover:border-emerald-400/40 dark:hover:bg-emerald-500/15">
         <span class="booking-text tabular-nums-strict truncate pr-4">
-          <span class="font-semibold text-[#1E4D3B]">${escapeHtml(room)}</span>
-          <span class="text-[#1E4D3B]/50"> · </span>
-          <span class="font-medium text-[#18181B]">${escapeHtml(b.name)}</span>
-          <span class="text-[#1E4D3B]/50"> · </span>
-          <span class="font-semibold text-[#1E4D3B]">${qty}</span>
+          <span class="font-semibold text-[#1E4D3B] dark:text-emerald-300">${escapeHtml(room)}</span>
+          <span class="text-[#1E4D3B]/50 dark:text-emerald-300/40"> · </span>
+          <span class="font-medium text-[#18181B] dark:text-[#F4F4F5]">${escapeHtml(b.name)}</span>
+          <span class="text-[#1E4D3B]/50 dark:text-emerald-300/40"> · </span>
+          <span class="font-semibold text-[#1E4D3B] dark:text-emerald-300">${qty}</span>
         </span>
         <button
           type="button"
           title="Remove booking"
           aria-label="Remove booking for ${escapeHtml(room)} (${escapeHtml(b.name)}, ${qty})"
-          class="delete-btn absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1 py-0.5 text-[10px] font-semibold text-[#52525B] opacity-0 transition hover:bg-[#1E4D3B]/15 hover:text-rose-800 focus:opacity-100 group-hover:opacity-100"
+          class="delete-btn absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1 py-0.5 text-[10px] font-semibold text-[#52525B] opacity-0 transition hover:bg-[#1E4D3B]/15 hover:text-rose-800 focus:opacity-100 group-hover:opacity-100 dark:text-zinc-400 dark:hover:bg-rose-500/20 dark:hover:text-rose-300"
           onclick="deleteBooking('${week}','${day}','${period}','${room}','${escapeHtml(b.name)}',${qty})"
         >✕</button>
       </div>
@@ -439,13 +499,9 @@ function createCell(week, day, period, room) {
 
   // REMAINING CAPACITY AVAILABLE -> SHOW INPUT ROW
   const roomColor = getRoomLabelClasses(room);
-  const availLabel = slotBookings.length > 0 ? `${remaining} left` : `${remaining}`;
-// Inside createCell(week, day, period, room)
-  // REMAINING CAPACITY AVAILABLE -> SHOW INPUT ROW
-  const roomColor = getRoomLabelClasses(room);
 
   const inputRowHtml = `
-    <div class="room-row flex items-center justify-between gap-1.5 rounded-md border border-[#E5E2DC] bg-white px-2 py-1 text-[11px] transition hover:border-[#CFCAC0] hover:bg-[#FAF9F7] hover:shadow-[0_1px_2px_rgba(24,24,27,0.04)]">
+    <div class="room-row flex items-center justify-between gap-1.5 rounded-md border border-[#E5E2DC] bg-white px-2 py-1 text-[11px] transition hover:border-[#CFCAC0] hover:bg-[#FAF9F7] hover:shadow-[0_1px_2px_rgba(24,24,27,0.04)] dark:border-[#282D37] dark:bg-[#13161C] dark:hover:border-[#3A4150] dark:hover:bg-[#181C24]">
       <div class="flex min-w-0 items-center gap-1.5">
         <span class="shrink-0 text-[10px] font-semibold tracking-wide ${roomColor}">
           ${escapeHtml(room)}
@@ -455,7 +511,7 @@ function createCell(week, day, period, room) {
       <div class="controls flex items-center gap-1">
         <select
           aria-label="Device quantity for ${escapeHtml(room)} (${remaining} available)"
-          class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[11px] font-medium text-[#18181B] transition focus:border-[#334155] focus:bg-white focus:outline-none"
+          class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[11px] font-medium text-[#18181B] transition focus:border-[#334155] focus:bg-white focus:outline-none dark:border-[#2C323D] dark:bg-[#1B1F27] dark:text-[#F4F4F5] dark:focus:border-sky-400 dark:focus:bg-[#13161C]"
         >
           ${Array.from({ length: remaining }, (_, i) => {
             const v = remaining - i;
@@ -468,7 +524,7 @@ function createCell(week, day, period, room) {
           title="Confirm booking for ${escapeHtml(room)}"
           aria-label="Confirm booking for ${escapeHtml(room)}"
           onclick="confirmBooking(this, ${week}, '${day}', ${period}, '${room}')"
-          class="inline-flex h-[22px] w-[24px] shrink-0 items-center justify-center rounded border border-[#334155] bg-[#334155] text-[11px] font-semibold text-white transition hover:bg-[#1E293B] active:translate-y-px focus:outline-none focus:ring-2 focus:ring-[#334155]/25"
+          class="inline-flex h-[22px] w-[24px] shrink-0 items-center justify-center rounded border border-[#334155] bg-[#334155] text-[11px] font-semibold text-white transition hover:bg-[#1E293B] active:translate-y-px focus:outline-none focus:ring-2 focus:ring-[#334155]/25 dark:border-sky-500/50 dark:bg-sky-600 dark:text-white dark:hover:bg-sky-500 dark:focus:ring-sky-400/30"
         >
           ✓
         </button>
@@ -480,7 +536,7 @@ function createCell(week, day, period, room) {
 }
 
 /* ---------------- POPUP FUNCTION ---------------- */
-const CURRENT_VERSION = "5.20";
+const CURRENT_VERSION = "5.31";
 
 function checkForUpdates() {
   const seenVersion = localStorage.getItem("seenVersion");
@@ -610,31 +666,31 @@ function createTable() {
     html += `
       <details ${collapsed ? "" : "open"}
         onclick="setTimeout(() => toggleWeek(${week}, this.open), 0)"
-        class="overflow-hidden rounded-xl border border-[#E5E2DC] bg-white shadow-[0_1px_3px_rgba(24,24,27,0.04)] transition-all duration-200"
+        class="overflow-hidden rounded-xl border border-[#E5E2DC] bg-white shadow-[0_1px_3px_rgba(24,24,27,0.04)] transition-all duration-200 dark:border-[#242830] dark:bg-[#171A21] dark:shadow-[0_6px_18px_-8px_rgba(0,0,0,0.5)]"
       >
-        <summary class="week-summary flex cursor-pointer select-none items-center gap-2.5 bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#18181B] transition hover:bg-[#F3F1EC]">
-          <svg class="chevron-icon h-3.5 w-3.5 text-[#52525B]" viewBox="0 0 20 20" fill="currentColor">
+        <summary class="week-summary flex cursor-pointer select-none items-center gap-2.5 bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#18181B] transition hover:bg-[#F3F1EC] dark:bg-[#1B1F27] dark:text-[#F4F4F5] dark:hover:bg-[#222731]">
+          <svg class="chevron-icon h-3.5 w-3.5 text-[#52525B] dark:text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
           </svg>
-          <span class="font-editorial tabular-nums-strict text-base font-medium tracking-tight text-[#18181B]">Week ${week}</span>
+          <span class="font-editorial tabular-nums-strict text-base font-medium tracking-tight text-[#18181B] dark:text-[#F4F4F5]">Week ${week}</span>
         </summary>
 
-        <div class="table-wrap overflow-x-auto border-t border-[#E5E2DC]">
+        <div class="table-wrap overflow-x-auto border-t border-[#E5E2DC] dark:border-[#242830]">
           <table class="w-full min-w-[900px] border-collapse text-left">
             <thead>
-              <tr class="border-b border-[#E5E2DC] bg-[#F8F7F4] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#52525B]">
-                <th class="sticky left-0 z-10 w-20 border-r border-[#E5E2DC] bg-[#F3F1EC] px-3 py-2.5 text-center">Period</th>
-                ${shortDays.map(d => `<th class="w-[18.4%] border-r border-[#ECE9E2] px-3 py-2.5 text-center last:border-r-0">${d}</th>`).join("")}
+              <tr class="border-b border-[#E5E2DC] bg-[#F8F7F4] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#52525B] dark:border-[#242830] dark:bg-[#14171D] dark:text-[#A1A1AA]">
+                <th class="sticky left-0 z-10 w-20 border-r border-[#E5E2DC] bg-[#F3F1EC] px-3 py-2.5 text-center dark:border-[#242830] dark:bg-[#181C23]">Period</th>
+                ${shortDays.map(d => `<th class="w-[18.4%] border-r border-[#ECE9E2] px-3 py-2.5 text-center last:border-r-0 dark:border-[#20242C]">${d}</th>`).join("")}
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#ECE9E2]">
+            <tbody class="divide-y divide-[#ECE9E2] dark:divide-[#20242C]">
     `;
 
     for (let period = 1; period <= 5; period++) {
       html += `
-        <tr class="transition-colors hover:bg-[#FAF9F7]/70">
-          <th class="sticky left-0 z-10 border-r border-[#E5E2DC] bg-[#FAF9F6] px-2 py-2.5 text-center align-middle">
-            <span class="tabular-nums-strict inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5E2DC] bg-white text-xs font-semibold text-[#18181B]">
+        <tr class="transition-colors hover:bg-[#FAF9F7]/70 dark:hover:bg-[#1C2029]/60">
+          <th class="sticky left-0 z-10 border-r border-[#E5E2DC] bg-[#FAF9F6] px-2 py-2.5 text-center align-middle dark:border-[#242830] dark:bg-[#181C23]">
+            <span class="tabular-nums-strict inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5E2DC] bg-white text-xs font-semibold text-[#18181B] dark:border-[#2B303B] dark:bg-[#13161C] dark:text-[#F4F4F5]">
               ${period}
             </span>
           </th>
@@ -642,7 +698,7 @@ function createTable() {
 
       for (let day of days) {
         html += `
-          <td class="day-cell space-y-1.5 border-r border-[#ECE9E2] p-2 align-top last:border-r-0">
+          <td class="day-cell space-y-1.5 border-r border-[#ECE9E2] p-2 align-top last:border-r-0 dark:border-[#20242C]">
             ${createCell(week, day, period, "Room 13")}
             ${createCell(week, day, period, "Room 18")}
             ${createCell(week, day, period, "Room 12")}
