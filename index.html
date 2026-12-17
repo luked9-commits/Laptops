@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Senior Laptop Booking — v5.31</title>
+<title>Senior Laptop Booking — v5.32</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -93,7 +93,18 @@
     background: #404858;
   }
 
+  .spinner-ring {
+    animation: spinSlow 0.9s linear infinite;
+  }
+
   @keyframes spinSlow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+</head>
+
 <body class="min-h-screen bg-[#F8F7F4] text-[#18181B] antialiased transition-colors duration-200 selection:bg-[#1E4D3B]/15 selection:text-[#1E4D3B] dark:bg-[#0F1115] dark:text-[#F4F4F5] dark:selection:bg-emerald-400/20 dark:selection:text-emerald-200">
 
 <!-- Quiet Sync / Status Indicator -->
@@ -104,13 +115,13 @@
   </div>
 </div>
 
-<!-- Refined Floating Update Card (v5.31) -->
+<!-- Refined Floating Update Card (v5.32) -->
 <div id="updatePopup" class="fixed top-5 right-5 z-50 hidden w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E5E2DC] bg-white p-6 shadow-[0_20px_45px_-15px_rgba(24,24,27,0.18)] dark:border-[#272B33] dark:bg-[#171A21] dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.75)]">
   <div class="flex items-start justify-between gap-4 border-b border-[#F0EDE6] pb-3.5 dark:border-[#242830]">
     <div>
       <div class="flex items-center gap-2">
         <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] dark:text-[#D4A253]">Release Notes</span>
-        <span class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[10px] font-semibold text-[#52525B] dark:border-[#2A2F38] dark:bg-[#1E222B] dark:text-[#A1A1AA]">v5.31</span>
+        <span class="tabular-nums-strict rounded border border-[#E5E2DC] bg-[#F8F7F4] px-1.5 py-0.5 text-[10px] font-semibold text-[#52525B] dark:border-[#2A2F38] dark:bg-[#1E222B] dark:text-[#A1A1AA]">v5.32</span>
       </div>
       <h3 class="font-editorial mt-1 text-xl font-medium tracking-tight text-[#18181B] dark:text-[#F4F4F5]">System Updates</h3>
     </div>
@@ -129,19 +140,19 @@
   <ul class="mt-4 space-y-2.5 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
     <li class="flex items-start gap-2.5">
       <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
-      <span>Changed aesthetics</span>
+      <span>Added 'user' login, saved on your end - no data harvesting I promise. You set your name, and forget.</span>
     </li>
     <li class="flex items-start gap-2.5">
       <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
-      <span>Added darkmode toggle</span>
+      <span>As a result, removed input of names during booking</span>
     </li>
     <li class="flex items-start gap-2.5">
       <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
-      <span>Reset for 2027</span>
+      <span>Resolved some user error with an actual login screen + allow for change of user</span>
     </li>
     <li class="flex items-start gap-2.5">
       <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9A6B26] dark:bg-[#D4A253]"></span>
-      <span></span>
+      <span>Improved minimisation of prior weeks</span>
     </li>
   </ul>
 
@@ -167,7 +178,7 @@
             Secret Laptop Booking System
           </h1>
           <span class="tabular-nums-strict inline-flex items-center rounded-md border border-[#E5E2DC] bg-[#F8F7F4] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#9A6B26] dark:border-[#2A2F38] dark:bg-[#1E222B] dark:text-[#D4A253]">
-            v5.31
+            v5.32
           </span>
         </div>
 
@@ -536,7 +547,7 @@ function createCell(week, day, period, room) {
 }
 
 /* ---------------- POPUP FUNCTION ---------------- */
-const CURRENT_VERSION = "5.31";
+const CURRENT_VERSION = "5.32";
 
 function checkForUpdates() {
   const seenVersion = localStorage.getItem("seenVersion");
